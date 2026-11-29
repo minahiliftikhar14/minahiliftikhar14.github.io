@@ -7,7 +7,7 @@
     <title>Minahil Iftikhar - Curriculum Vitae</title>
     <!-- FontAwesome icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
         :root {
             /* LIGHT THEME (Portfolio Palette) */
@@ -49,6 +49,12 @@
             transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
         }
 
+        html,
+        body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
         body {
             background-color: var(--body-bg);
             color: var(--text-dark);
@@ -74,7 +80,7 @@
             cursor: pointer;
             font-size: 14px;
             font-weight: 600;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 8px;
             box-shadow: 0 4px 12px rgba(112, 82, 190, 0.25);
@@ -92,7 +98,7 @@
             border-radius: 16px;
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
             display: grid;
-            grid-template-columns: 280px 1fr;
+            grid-template-columns: 280px minmax(0, 1fr);
             min-height: 1050px;
             overflow: hidden;
             border: 1px solid var(--border-color);
@@ -104,6 +110,7 @@
             border-right: 1px solid var(--border-color);
             display: flex;
             flex-direction: column;
+            min-width: 0;
         }
 
         .photo-container {
@@ -121,6 +128,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            display: block;
         }
 
         .photo-placeholder {
@@ -182,6 +190,7 @@
             margin-bottom: 8px;
             position: relative;
             padding-left: 14px;
+            overflow-wrap: anywhere;
         }
 
         .sidebar li::before {
@@ -204,11 +213,37 @@
             color: var(--link-color);
             text-decoration: none;
             font-weight: 500;
+            overflow-wrap: anywhere;
         }
 
         .sidebar a:hover,
         .main-content a:hover {
             text-decoration: underline;
+        }
+
+        .edu-card {
+            margin-bottom: 10px;
+        }
+
+        .edu-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .edu-school {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .edu-degree,
+        .edu-meta {
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+
+        .edu-date {
+            font-size: 11px;
+            color: var(--text-purple);
         }
 
         /* RIGHT MAIN CONTENT */
@@ -218,6 +253,7 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            min-width: 0;
         }
 
         .contact-header {
@@ -229,11 +265,11 @@
         }
 
         .contact-header h1 {
-            font-size: 32px;
+            font-size: clamp(1.75rem, 4vw, 2rem);
             color: var(--text-dark);
             font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 5px;
+            line-height: 1.15;
+            margin-bottom: 6px;
         }
 
         .contact-header h3 {
@@ -245,13 +281,22 @@
 
         .contact-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px 14px;
             font-size: 12.5px;
+        }
+
+        .contact-grid > div {
+            min-width: 0;
+            overflow-wrap: anywhere;
         }
 
         .main-section {
             margin-bottom: 30px;
+        }
+
+        .main-section:last-child {
+            margin-bottom: 0;
         }
 
         .main-section h2 {
@@ -284,6 +329,11 @@
             border-radius: 8px;
             margin-bottom: 12px;
             border: 1px solid var(--border-color);
+            min-width: 0;
+        }
+
+        .item:last-child {
+            margin-bottom: 0;
         }
 
         .item-header {
@@ -297,12 +347,20 @@
             font-weight: 600;
             color: var(--text-purple);
             margin-bottom: 4px;
+            overflow-wrap: anywhere;
         }
 
         .item-details {
             font-size: 12.5px;
             color: var(--text-muted);
             line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.92em;
+            word-break: break-word;
         }
 
         .bullet-list {
@@ -316,6 +374,7 @@
             color: var(--text-muted);
             position: relative;
             padding-left: 18px;
+            overflow-wrap: anywhere;
         }
 
         .bullet-list li::before {
@@ -327,7 +386,9 @@
         }
 
         .project-link {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             margin-top: 6px;
             font-size: 11.5px;
             font-weight: 600;
@@ -335,8 +396,8 @@
 
         /* Home Button Styling */
         .home-button-container {
-            margin-top: 20px;
-            padding-top: 15px;
+            margin-top: 24px;
+            padding-top: 16px;
             border-top: 1px solid var(--border-color);
             text-align: center;
         }
@@ -344,12 +405,13 @@
         .home-btn {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
-            background-color: var(--button-bg) !important;
-            color: #ffffff !important;
+            background-color: var(--button-bg);
+            color: #ffffff;
             padding: 10px 22px;
             border-radius: 8px;
-            text-decoration: none !important;
+            text-decoration: none;
             font-size: 13px;
             font-weight: 600;
             transition: transform 0.2s ease, opacity 0.2s ease;
@@ -357,12 +419,85 @@
 
         .home-btn i,
         .home-btn span {
-            color: #ffffff !important;
+            color: #ffffff;
         }
 
         .home-btn:hover {
             transform: translateY(-2px);
             opacity: 0.9;
+            text-decoration: none;
+        }
+
+        /* ==========================================================================
+           MOBILE & TABLET RESPONSIVENESS
+           ========================================================================== */
+        @media screen and (max-width: 768px) {
+            body {
+                padding: 12px;
+            }
+
+            .top-controls {
+                margin-bottom: 10px;
+            }
+
+            .theme-toggle-btn {
+                padding: 7px 14px;
+                font-size: 13px;
+            }
+
+            .cv-container {
+                grid-template-columns: 1fr;
+                min-height: auto;
+                border-radius: 12px;
+            }
+
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .photo-container {
+                height: 240px;
+            }
+
+            .sidebar-content {
+                padding: 20px 16px;
+            }
+
+            .sidebar-section {
+                padding-bottom: 16px;
+                margin-bottom: 16px;
+            }
+
+            .main-content {
+                padding: 22px 16px;
+            }
+
+            .contact-header {
+                margin-bottom: 22px;
+                padding-bottom: 16px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .main-section {
+                margin-bottom: 24px;
+            }
+
+            .main-section h2 {
+                font-size: 16.5px;
+            }
+
+            .item {
+                padding: 12px 14px;
+            }
+
+            .home-btn {
+                width: 100%;
+            }
         }
 
         /* ==========================================================================
@@ -371,88 +506,94 @@
         @media print {
             @page {
                 size: A4 portrait;
-                margin: 0mm !important;
+                margin: 0mm;
             }
 
             html, body {
-                width: 100% !important;
-                height: 100% !important;
-                background: none !important;
-                padding: 0 !important;
-                margin: 0 !important;
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
+                width: 100%;
+                height: 100%;
+                background: none;
+                padding: 0;
+                margin: 0;
+                overflow: visible;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
             }
 
             .top-controls,
             .home-button-container {
-                display: none !important;
+                display: none;
             }
 
             .cv-container {
-                box-shadow: none !important;
-                max-width: 100% !important;
-                width: 100% !important;
-                min-height: auto !important;
-                border: none !important;
-                border-radius: 0 !important;
-                grid-template-columns: 240px 1fr !important;
+                box-shadow: none;
+                max-width: 100%;
+                width: 100%;
+                min-height: auto;
+                border: none;
+                border-radius: 0;
+                grid-template-columns: 240px 1fr;
+            }
+
+            .sidebar {
+                border-right: 1px solid var(--border-color);
+                border-bottom: none;
             }
 
             .photo-container {
-                height: 210px !important;
+                height: 210px;
             }
 
             .sidebar-content {
-                padding: 15px 12px !important;
+                padding: 15px 12px;
             }
 
             .sidebar-section {
-                margin-bottom: 10px !important;
-                padding-bottom: 10px !important;
+                margin-bottom: 10px;
+                padding-bottom: 10px;
             }
 
             .main-content {
-                padding: 20px 25px !important;
-                justify-content: flex-start !important;
+                padding: 20px 25px;
+                justify-content: flex-start;
             }
 
             .contact-header {
-                margin-bottom: 12px !important;
-                padding-bottom: 8px !important;
+                margin-bottom: 12px;
+                padding-bottom: 8px;
             }
 
             .contact-header h1 {
-                font-size: 24px !important;
+                font-size: 24px;
             }
 
             .main-section {
-                margin-bottom: 12px !important;
+                margin-bottom: 12px;
             }
 
             .main-section h2 {
-                font-size: 15px !important;
-                margin-bottom: 8px !important;
+                font-size: 15px;
+                margin-bottom: 8px;
             }
 
             .main-section p {
-                font-size: 12px !important;
-                margin-bottom: 8px !important;
+                font-size: 12px;
+                margin-bottom: 8px;
             }
 
             .item {
-                margin-bottom: 6px !important;
-                padding: 8px 10px !important;
+                margin-bottom: 6px;
+                padding: 8px 10px;
             }
 
             .bullet-list li {
-                margin-bottom: 4px !important;
-                font-size: 12px !important;
+                margin-bottom: 4px;
+                font-size: 12px;
             }
 
             p, h1, h2, h3, .item, li, .sidebar-section, .main-section {
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
+                page-break-inside: avoid;
+                break-inside: avoid;
             }
         }
     </style>
@@ -462,7 +603,7 @@
 
     <!-- Top Theme Switcher Button -->
     <div class="top-controls">
-        <button id="theme-toggle" class="theme-toggle-btn">
+        <button type="button" id="theme-toggle" class="theme-toggle-btn">
             <i id="theme-icon" class="fa-solid fa-moon"></i>
             <span>Change Theme</span>
         </button>
@@ -488,34 +629,34 @@
                 <div class="sidebar-section">
                     <h3>Technical Skills</h3>
                     <ul>
-                        <li><strong>Programming & Data:</strong> Python, C++, Java, HTML, CSS, JavaScript, NumPy, Pandas</li>
-                        <li><strong>Vision & Signal Processing:</strong> Computer Vision, OpenCV, MediaPipe, Image Processing & Analysis, Image Segmentation, Pose Estimation</li>
-                        <li><strong>ML & Mathematical Modeling:</strong> AI, DL, CNN, Markov Decision Processes (MDP), Dynamic Programming, Streamlit, Scikit-Learn</li>
-                        <li><strong>GenAI, DB & Tools:</strong> LangChain, ChromaDB, RAG, FastAPI, PostgreSQL, Git, GitHub</li>
+                        <li><strong>Programming &amp; Data:</strong> Python, C++, Java, HTML, CSS, JavaScript, NumPy, Pandas</li>
+                        <li><strong>Vision &amp; Signal Processing:</strong> Computer Vision, OpenCV, MediaPipe, Image Processing &amp; Analysis, Image Segmentation, Pose Estimation</li>
+                        <li><strong>ML &amp; Mathematical Modeling:</strong> AI, DL, CNN, Markov Decision Processes (MDP), Dynamic Programming, Streamlit, Scikit-Learn</li>
+                        <li><strong>GenAI, DB &amp; Tools:</strong> LangChain, ChromaDB, RAG, FastAPI, PostgreSQL, Git, GitHub</li>
                     </ul>
                 </div>
 
                 <div class="sidebar-section">
                     <h3>Education</h3>
-                    <div class="item" style="margin-bottom: 10px;">
-                        <div style="font-size: 12.5px; font-weight:700; color: var(--text-dark);">University of Gujrat</div>
-                        <div style="font-size: 11.5px; color: var(--text-muted);">BS Software Engineering (EQF Level 6)</div>
-                        <div style="font-size: 11px; color: var(--text-purple);">02/10/2023 – Current</div>
-                        <div style="font-size: 11px; color: var(--text-muted);">CGPA: 3.25 / 4.00 (Up to Sem 6) | Latest SGPA: 3.90</div>
+                    <div class="item edu-card">
+                        <div class="edu-school">University of Gujrat</div>
+                        <div class="edu-degree">BS Software Engineering (EQF Level 6)</div>
+                        <div class="edu-date">02/10/2023 – Current</div>
+                        <div class="edu-meta">CGPA: 3.25 / 4.00 (Up to Sem 6) | Latest SGPA: 3.90</div>
                     </div>
 
-                    <div class="item" style="margin-bottom: 10px;">
-                        <div style="font-size: 12.5px; font-weight:700; color: var(--text-dark);">Rangers Public School</div>
-                        <div style="font-size: 11.5px; color: var(--text-muted);">ICS (Intermediate in Computer Science)</div>
-                        <div style="font-size: 11px; color: var(--text-purple);">Mandi Bahauddin</div>
-                        <div style="font-size: 11px; color: var(--text-muted);">Marks: 938 / 1100</div>
+                    <div class="item edu-card">
+                        <div class="edu-school">Rangers Public School</div>
+                        <div class="edu-degree">ICS (Intermediate in Computer Science)</div>
+                        <div class="edu-date">Mandi Bahauddin</div>
+                        <div class="edu-meta">Marks: 938 / 1100</div>
                     </div>
 
-                    <div class="item">
-                        <div style="font-size: 12.5px; font-weight:700; color: var(--text-dark);">Al-Noor Public School</div>
-                        <div style="font-size: 11.5px; color: var(--text-muted);">Matriculation</div>
-                        <div style="font-size: 11px; color: var(--text-purple);">Mandi Bahauddin</div>
-                        <div style="font-size: 11px; color: var(--text-muted);">Marks: 884 / 1100</div>
+                    <div class="item edu-card">
+                        <div class="edu-school">Al-Noor Public School</div>
+                        <div class="edu-degree">Matriculation</div>
+                        <div class="edu-date">Mandi Bahauddin</div>
+                        <div class="edu-meta">Marks: 884 / 1100</div>
                     </div>
                 </div>
 
@@ -536,35 +677,34 @@
                 <!-- Contact Info Header -->
                 <div class="contact-header">
                     <h1>Minahil Iftikhar</h1>
-                    <h3>Software Engineering Undergraduate | Computer Vision & AI/ML</h3>
+                    <h3>Software Engineering Undergraduate | Computer Vision &amp; AI/ML</h3>
                     <div class="contact-grid">
                         <div>📍 Mandi Bahauddin, Punjab, Pakistan (50400)</div>
-                        <div>📞 +92 321 6088883</div>
                         <div>📧 <a href="mailto:minahil.iftikhr14@gmail.com">minahil.iftikhr14@gmail.com</a></div>
-                        <div>💻 <a href="https://github.com/minahiliftikhar14" target="_blank">github.com/minahiliftikhar14</a></div>
-                        <div>🔗 <a href="https://linkedin.com/in/minahil-iftikhar" target="_blank">linkedin.com/in/minahil-iftikhar</a></div>
-                        <div>🌐 <a href="https://minahiliftikhar14.github.io" target="_blank">minahiliftikhar14.github.io</a></div>
+                        <div>💻 <a href="https://github.com/minahiliftikhar14" target="_blank" rel="noopener noreferrer">github.com/minahiliftikhar14</a></div>
+                        <div>🔗 <a href="https://linkedin.com/in/minahil-iftikhar" target="_blank" rel="noopener noreferrer">linkedin.com/in/minahil-iftikhar</a></div>
+                        <div>🌐 <a href="https://minahiliftikhar14.github.io" target="_blank" rel="noopener noreferrer">minahiliftikhar14.github.io</a></div>
                     </div>
                 </div>
 
                 <!-- About Me & Key Coursework -->
                 <section class="main-section">
                     <h2>About Me</h2>
-                    <p>I am a Software Engineering undergraduate at the University of Gujrat with a strong academic foundation and a deep interest in Artificial Intelligence, Machine Learning, and Computer Vision[cite: 12]. My technical background spans Python, C++, Java, and modern ML frameworks, complemented by core software engineering practices such as SRS documentation, database management, and object-oriented design[cite: 12]. Through rigorous coursework, hands-on projects, and self-directed learning, I have developed skills in deep learning, reinforcement learning, and spatial pose tracking[cite: 12]. Driven to combine software engineering standards with cutting-edge AI workflows, I am eager to strengthen my research skills and contribute to innovative solutions through graduate studies and research opportunities.</p>
+                    <p>I am a Software Engineering undergraduate at the University of Gujrat with a strong academic foundation and a deep interest in Artificial Intelligence, Machine Learning, and Computer Vision. My technical background spans Python, C++, Java, and modern ML frameworks, complemented by core software engineering practices such as SRS documentation, database management, and object-oriented design. Through rigorous coursework, hands-on projects, and self-directed learning, I have developed skills in deep learning, reinforcement learning, and spatial pose tracking. Driven to combine software engineering standards with cutting-edge AI workflows, I am eager to strengthen my research skills and contribute to innovative solutions through graduate studies and research opportunities.</p>
 
                     <h2>Key Coursework</h2>
-                    <p>Calculus and Analytical Geometry, Multivariable Calculus, Linear/Discrete Structures, Data Structures & Algorithms, Object-Oriented Programming (C++/Java), Database Management Systems, Software Requirement Engineering, Probability and Statistics, and Artificial Intelligence.</p>
+                    <p>Calculus and Analytical Geometry, Multivariable Calculus, Linear/Discrete Structures, Data Structures &amp; Algorithms, Object-Oriented Programming (C++/Java), Database Management Systems, Software Requirement Engineering, Probability and Statistics, and Artificial Intelligence.</p>
                 </section>
 
                 <!-- Professional Experience -->
                 <section class="main-section">
                     <h2>Experience</h2>
                     <div class="item">
-                        <div class="item-header">UI/UX Design & Front-End Development Intern</div>
+                        <div class="item-header">UI/UX Design &amp; Front-End Development Intern</div>
                         <div class="item-sub">Altegon (Private) Limited | Islamabad, Pakistan (June 2026 – August 2026)</div>
                         <div class="item-details">
                             Contributed to UI/UX wireframing, prototyping, and front-end interface layouts using HTML, CSS, and Python.
-                            <br><a href="https://minahiliftikhar14.github.io/internship-letter.pdf" target="_blank" class="project-link"><i class="fa-solid fa-file-pdf"></i> View Official Internship Completion Letter</a>
+                            <br><a href="https://minahiliftikhar14.github.io/internship-letter.pdf" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fa-solid fa-file-pdf"></i> View Official Internship Completion Letter</a>
                         </div>
                     </div>
                 </section>
@@ -577,8 +717,8 @@
                         <div class="item-header">Mountain Vision AI: Synthetic Vision-Guided Autonomous Navigation System</div>
                         <div class="item-sub">Current Research Project | Python, Blender Python API, OpenCV, NumPy, Pandas, Matplotlib, MDP</div>
                         <div class="item-details">
-                            Engineered a high-fidelity 1000m synthetic mountain road environment in Blender 3D generating synchronized driver-POV RGB frames and ground-truth (X, Y, Z) trajectory coordinates[cite: 13]. Built OpenCV pipelines (HSV color-space conversion, Gaussian filtering, Canny edge detection) for road curvature metrics and formulated an MDP solver using Bellman Optimality equations for steering angle, velocity, and gear selection.
-                            <br><a href="https://github.com/minahiliftikhar14/Mountain-Vision-Ai.git" target="_blank" class="project-link"><i class="fa-brands fa-github"></i> github.com/minahiliftikhar14/Mountain-Vision-Ai.git</a>
+                            Engineered a high-fidelity 1000m synthetic mountain road environment in Blender 3D generating synchronized driver-POV RGB frames and ground-truth (X, Y, Z) trajectory coordinates. Built OpenCV pipelines (HSV color-space conversion, Gaussian filtering, Canny edge detection) for road curvature metrics and formulated an MDP solver using Bellman Optimality equations for steering angle, velocity, and gear selection.
+                            <br><a href="https://github.com/minahiliftikhar14/Mountain-Vision-Ai.git" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fa-brands fa-github"></i> github.com/minahiliftikhar14/Mountain-Vision-Ai.git</a>
                         </div>
                     </div>
 
@@ -587,7 +727,7 @@
                         <div class="item-sub">Current — Approved Capstone Proposal | Python, FastAPI, Next.js, ChromaDB, LangChain, Groq API, PostgreSQL</div>
                         <div class="item-details">
                             Designed a 5-stage RAG pipeline for real-time fact-checking in English, Urdu, and Roman Urdu using FastAPI, Deep-Translator, and dynamic evidence fetching via Google Search/NewsAPI. Embedded text via HuggingFace <code>all-MiniLM-L6-v2</code> into ChromaDB for cosine similarity search, using LangChain with Groq (Llama-3-8B) for structured verdict generation.
-                            <br><a href="https://github.com/minahiliftikhar14/Truth-Tracker-RAG.git" target="_blank" class="project-link"><i class="fa-brands fa-github"></i> github.com/minahiliftikhar14/Truth-Tracker-RAG.git</a>
+                            <br><a href="https://github.com/minahiliftikhar14/Truth-Tracker-RAG.git" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fa-brands fa-github"></i> github.com/minahiliftikhar14/Truth-Tracker-RAG.git</a>
                         </div>
                     </div>
 
@@ -596,16 +736,16 @@
                         <div class="item-sub">Python, OpenCV, NumPy, Matplotlib, Streamlit, Dynamic Programming (MDP/Bellman)</div>
                         <div class="item-details">
                             Engineered a two-layer OpenCV perception pipeline extracting 4D state vectors for real-time target tracking with an interactive Streamlit HUD displaying dynamic drift vector reticles. Formulated an MDP solver via Dynamic Programming and Bellman equations to optimize dual-penalty reward functions, suppressing spatial drift and control flutter.
-                            <br><a href="https://github.com/minahiliftikhar14/vision-guided-precision-docking.git" target="_blank" class="project-link"><i class="fa-brands fa-github"></i> github.com/minahiliftikhar14/vision-guided-precision-docking.git</a>
+                            <br><a href="https://github.com/minahiliftikhar14/vision-guided-precision-docking.git" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fa-brands fa-github"></i> github.com/minahiliftikhar14/vision-guided-precision-docking.git</a>
                         </div>
                     </div>
 
                     <div class="item">
-                        <div class="item-header">Real-Time Multi-Exercise Gym Pose Detector & Database System</div>
+                        <div class="item-header">Real-Time Multi-Exercise Gym Pose Detector &amp; Database System</div>
                         <div class="item-sub">Python, OpenCV, MediaPipe, NumPy, PostgreSQL, psycopg2</div>
                         <div class="item-details">
                             Engineered a real-time pose estimation system using OpenCV and MediaPipe to extract 33 3D landmarks and calculate 3-point joint angles, integrated with a Finite State Machine (FSM) for multi-exercise auto-switching and repetition tracking. Built automated session logging into PostgreSQL via <code>psycopg2</code> to store spatial metrics, reps, and analytics.
-                            <br><a href="https://github.com/minahiliftikhar14/Gym-Pose-Detector-AutoSwitch.git" target="_blank" class="project-link"><i class="fa-brands fa-github"></i> github.com/minahiliftikhar14/Gym-Pose-Detector-AutoSwitch.git</a>
+                            <br><a href="https://github.com/minahiliftikhar14/Gym-Pose-Detector-AutoSwitch.git" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fa-brands fa-github"></i> github.com/minahiliftikhar14/Gym-Pose-Detector-AutoSwitch.git</a>
                         </div>
                     </div>
 
@@ -613,17 +753,17 @@
                         <div class="item-header">Cost-Optimal Software Rejuvenation Framework for Real-Time ML Infrastructure</div>
                         <div class="item-sub">Python, Streamlit, Dynamic Programming (MDP/Bellman), NumPy, SciPy, Matplotlib</div>
                         <div class="item-details">
-                            Engineered a dual-component decision engine with a telemetry classifier for operational drift and an MDP/Bellman solver (&gamma; = 0.90) for preventive rejuvenation schedules[cite: 13]. Formulated discrete state-space transitions via Dynamic Programming to minimize cumulative failure costs, integrated with a 15-step Streamlit simulator for live trajectory visualization.
-                            <br><a href="https://github.com/minahiliftikhar14/cost-optimal-software-rejuvenation.git" target="_blank" class="project-link"><i class="fa-brands fa-github"></i> github.com/minahiliftikhar14/cost-optimal-software-rejuvenation.git</a>
+                            Engineered a dual-component decision engine with a telemetry classifier for operational drift and an MDP/Bellman solver (&gamma; = 0.90) for preventive rejuvenation schedules. Formulated discrete state-space transitions via Dynamic Programming to minimize cumulative failure costs, integrated with a 15-step Streamlit simulator for live trajectory visualization.
+                            <br><a href="https://github.com/minahiliftikhar14/cost-optimal-software-rejuvenation.git" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fa-brands fa-github"></i> github.com/minahiliftikhar14/cost-optimal-software-rejuvenation.git</a>
                         </div>
                     </div>
 
                     <div class="item">
-                        <div class="item-header">Machine Learning Algorithms & Color Image Segmentation</div>
+                        <div class="item-header">Machine Learning Algorithms &amp; Color Image Segmentation</div>
                         <div class="item-sub">Python, OpenCV, Scikit-Learn, NumPy, Matplotlib, Pandas, Jupyter</div>
                         <div class="item-details">
                             Implemented iterative K-Means clustering (K = 20) on RGB pixel arrays for spatial region segmentation and K-NN classification models for high-dimensional feature vectors. Built an end-to-end Jupyter Notebook pipeline using Scikit-Learn and Matplotlib to extract spatial features and visualize dynamic cluster boundary transitions.
-                            <br><a href="https://github.com/minahiliftikhar14/ML-Algorithms-and-Image-Segmentation.git" target="_blank" class="project-link"><i class="fa-brands fa-github"></i> github.com/minahiliftikhar14/ML-Algorithms-and-Image-Segmentation.git</a>
+                            <br><a href="https://github.com/minahiliftikhar14/ML-Algorithms-and-Image-Segmentation.git" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fa-brands fa-github"></i> github.com/minahiliftikhar14/ML-Algorithms-and-Image-Segmentation.git</a>
                         </div>
                     </div>
                 </section>
@@ -632,10 +772,10 @@
                 <section class="main-section">
                     <h2>Certifications</h2>
                     <ul class="bullet-list">
-                        <li><strong>The Nuts and Bolts of Machine Learning</strong> — Google / Coursera (12/11/2026) | <a href="https://www.coursera.org/account/accomplishments/certificate/8195MPPB6CIA" target="_blank">Verify Credential</a></li>
-                        <li><strong>Google AI Essentials Specialization</strong> — Google / Coursera (01/10/2026) | <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/PGGOQPGPL50E" target="_blank">Verify Credential</a></li>
-                        <li><strong>Google UX Design Specialization</strong> — Google / Coursera (02/08/2026) | <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/XSZ6174ZWD91" target="_blank">Verify Credential</a></li>
-                        <li><strong>Google Cybersecurity Specialization</strong> — Google / Coursera (21/07/2026) | <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/G35MRL6P6E2B" target="_blank">Verify Credential</a></li>
+                        <li><strong>The Nuts and Bolts of Machine Learning</strong> — Google / Coursera (12/11/2026) | <a href="https://www.coursera.org/account/accomplishments/certificate/8195MPPB6CIA" target="_blank" rel="noopener noreferrer">Verify Credential</a></li>
+                        <li><strong>Google AI Essentials Specialization</strong> — Google / Coursera (01/10/2026) | <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/PGGOQPGPL50E" target="_blank" rel="noopener noreferrer">Verify Credential</a></li>
+                        <li><strong>Google UX Design Specialization</strong> — Google / Coursera (02/08/2026) | <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/XSZ6174ZWD91" target="_blank" rel="noopener noreferrer">Verify Credential</a></li>
+                        <li><strong>Google Cybersecurity Specialization</strong> — Google / Coursera (21/07/2026) | <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/G35MRL6P6E2B" target="_blank" rel="noopener noreferrer">Verify Credential</a></li>
                     </ul>
                 </section>
             </div>
