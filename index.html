@@ -12,21 +12,23 @@
 </head>
 <body>
 
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
     <div class="app-container">
         <!-- Sidebar Navigation -->
-        <aside class="sidebar">
+        <aside class="sidebar" id="sidebar">
             <div class="sidebar-top">
                 <div class="logo">M<span>✦</span></div>
                 <!-- Sidebar Navigation Links -->
-                <nav class="nav-links">
-                    <a href="#" class="nav-item active"><i class="fa-solid fa-house"></i> Home</a>
-                    <a href="#about-popup" class="nav-item"><i class="fa-regular fa-user"></i> About</a>
-                    <a href="#projects-popup" class="nav-item"><i class="fa-regular fa-folder"></i> Projects</a>
-                    <a href="#skills-popup" class="nav-item"><i class="fa-solid fa-code"></i> Skills</a>
-                    <a href="#experience-popup" class="nav-item"><i class="fa-solid fa-briefcase"></i> Experience</a>
-                    <a href="#education-popup" class="nav-item"><i class="fa-solid fa-graduation-cap"></i> Education</a>
-                    <a href="#contact-popup" class="nav-item"><i class="fa-regular fa-envelope"></i> Contact</a>
-                    <a href="#certificates-popup" class="nav-item"><i class="fa-solid fa-certificate"></i> Certificates</a>
+                <nav class="nav-links" aria-label="Primary Navigation">
+                    <a href="#" class="nav-item active"><i class="fa-solid fa-house"></i> <span>Home</span></a>
+                    <a href="#about-popup" class="nav-item"><i class="fa-regular fa-user"></i> <span>About</span></a>
+                    <a href="#projects-popup" class="nav-item"><i class="fa-regular fa-folder"></i> <span>Projects</span></a>
+                    <a href="#skills-popup" class="nav-item"><i class="fa-solid fa-code"></i> <span>Skills</span></a>
+                    <a href="#experience-popup" class="nav-item"><i class="fa-solid fa-briefcase"></i> <span>Experience</span></a>
+                    <a href="#education-popup" class="nav-item"><i class="fa-solid fa-graduation-cap"></i> <span>Education</span></a>
+                    <a href="#contact-popup" class="nav-item"><i class="fa-regular fa-envelope"></i> <span>Contact</span></a>
+                    <a href="#certificates-popup" class="nav-item"><i class="fa-solid fa-certificate"></i> <span>Certificates</span></a>
                 </nav>
             </div>
 
@@ -34,12 +36,12 @@
                 <!-- Social Links Container -->
                 <div class="social-links">
                     <!-- 1. GitHub Link -->
-                    <a href="https://github.com/minahiliftikhar14" target="_blank" aria-label="GitHub">
+                    <a href="https://github.com/minahiliftikhar14" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                         <i class="fa-brands fa-github"></i>
                     </a>
 
                     <!-- 2. LinkedIn Link -->
-                    <a href="https://www.linkedin.com/in/minahil-iftikhar-857306404" target="_blank" aria-label="LinkedIn">
+                    <a href="https://www.linkedin.com/in/minahil-iftikhar-857306404" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                         <i class="fa-brands fa-linkedin-in"></i>
                     </a>
 
@@ -48,19 +50,23 @@
                         <i class="fa-regular fa-envelope"></i>
                     </a>
                 </div>
-                <a href="Minahil Iftikhar - Curriculum Vitae.pdf" class="btn-download"><i class="fa-solid fa-download"></i> Download CV</a>
+                <a href="Minahil Iftikhar - Curriculum Vitae.pdf" class="btn-download" download>
+                    <i class="fa-solid fa-download"></i> <span>Download CV</span>
+                </a>
             </div>
         </aside>
 
         <!-- Main Content Area -->
         <main class="main-content">
-            
+
             <!-- Top Header Action Bar -->
             <header class="top-header">
-                <div></div>
+                <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle Menu" aria-expanded="false">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
                 <div class="header-actions">
                     <!-- Theme Toggle Button -->
-                    <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">
+                    <button type="button" id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">
                         <i id="theme-icon" class="fa-regular fa-moon"></i>
                     </button>
                 </div>
@@ -84,9 +90,9 @@
 
                 <div class="hero-visual">
                     <div class="arched-image-wrapper">
-                        <img src="hero-image.jpg" alt="Minnahil Workspace" class="hero-img">
+                        <img src="hero-image.jpg" alt="Minahil Workspace" class="hero-img">
                     </div>
-                    
+
                     <!-- Floating Focused On Card -->
                     <div class="focused-card">
                         <div class="card-title"><i class="fa-solid fa-sparkles"></i> Focused On</div>
@@ -101,78 +107,77 @@
             </section>
 
             <!-- Projects Section -->
-            <div class="projects-wrapper" id="featured-projects">
-                <div class="section-header">
-                    <h2><i class="fa-solid fa-sparkles icon-purple"></i> Featured Projects</h2>
-                </div>
-                <!-- View All Projects -->
-                <div style="text-align: right; margin-top: 15px;">
+            <section class="projects-wrapper" id="featured-projects">
+                <div class="section-header-row">
+                    <div class="section-header">
+                        <h2><i class="fa-solid fa-sparkles icon-purple"></i> Featured Projects</h2>
+                    </div>
                     <a href="projects.html" class="view-all">View All Projects <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
 
-                <!-- 4 Cards in One Row -->
+                <!-- 4 Cards Grid -->
                 <div class="projects-grid">
-                    
+
                     <!-- Project 1: Mountain Vision AI (Top Priority for IPCV) -->
-                    <div class="project-card">
+                    <article class="project-card">
                         <div class="project-img-box">
                             <img src="MoutainVision.jpeg" alt="Mountain Vision AI">
-                            <a href="https://github.com/minahiliftikhar14/Mountain-Vision-Ai.git" class="external-link" target="_blank">
+                            <a href="https://github.com/minahiliftikhar14/Mountain-Vision-Ai.git" class="external-link" target="_blank" rel="noopener noreferrer" aria-label="Mountain Vision AI Repository">
                                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
                             </a>
                         </div>
                         <h3>Mountain Vision AI</h3>
-                        <p>Synthetic 3D Vision-Guided Autonomous Navigation & MDP Bellman Controller</p>
+                        <p>Synthetic 3D Vision-Guided Autonomous Navigation &amp; MDP Bellman Controller</p>
                         <div class="tags">
                             <span>OpenCV</span>
                             <span>Blender 3D</span>
-                            <span>MDP & Bellman</span>
+                            <span>MDP &amp; Bellman</span>
                             <span>Python</span>
                         </div>
-                    </div>
+                    </article>
 
                     <!-- Project 2: Vision-Guided Precision Docking System -->
-                    <div class="project-card">
+                    <article class="project-card">
                         <div class="project-img-box">
                             <img src="DroneDocking.jpeg" alt="Vision-Guided Precision Docking System">
-                            <a href="https://github.com/minahiliftikhar14/vision-guided-precision-docking.git" class="external-link" target="_blank">
+                            <a href="https://github.com/minahiliftikhar14/vision-guided-precision-docking.git" class="external-link" target="_blank" rel="noopener noreferrer" aria-label="Precision Docking System Repository">
                                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
                             </a>
                         </div>
                         <h3>Precision Docking System</h3>
-                        <p>Autonomous Drone Docking via Real-Time Spatial Tracking & MDP Bellman Optimization Engine</p>
+                        <p>Autonomous Drone Docking via Real-Time Spatial Tracking &amp; MDP Bellman Optimization Engine</p>
                         <div class="tags">
                             <span>OpenCV</span>
-                            <span>MDP & Bellman</span>
+                            <span>MDP &amp; Bellman</span>
                             <span>Python</span>
                             <span>Streamlit</span>
                             <span>Control Theory</span>
                         </div>
-                    </div>      
+                    </article>
 
                     <!-- Project 3: Gym Pose Detector -->
-                    <div class="project-card">
+                    <article class="project-card">
                         <div class="project-img-box">
                             <img src="Gym-Pose-Detector.jpeg" alt="Gym Pose Detector">
-                            <a href="https://github.com/minahiliftikhar14/Gym-Pose-Detector-AutoSwitch" class="external-link" target="_blank">
+                            <a href="https://github.com/minahiliftikhar14/Gym-Pose-Detector-AutoSwitch" class="external-link" target="_blank" rel="noopener noreferrer" aria-label="Gym Pose Detector Repository">
                                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
                             </a>
                         </div>
                         <h3>Gym Pose Detector</h3>
-                        <p>Real-Time Multi-Exercise Analytics & PostgreSQL Persistence</p>
+                        <p>Real-Time Multi-Exercise Analytics &amp; PostgreSQL Persistence</p>
                         <div class="tags">
                             <span>OpenCV</span>
                             <span>MediaPipe</span>
                             <span>PostgreSQL</span>
                             <span>Python</span>
                         </div>
-                    </div>
+                    </article>
 
                     <!-- Project 4: Truth Tracker (Capstone Project) -->
-                    <div class="project-card">
+                    <article class="project-card">
                         <div class="project-img-box">
                             <img src="TruthTracker.jpeg" alt="Truth Tracker RAG Pipeline">
-                            <a href="https://github.com/minahiliftikhar14/Truth-Tracker-RAG.git" class="external-link" target="_blank">
+                            <a href="https://github.com/minahiliftikhar14/Truth-Tracker-RAG.git" class="external-link" target="_blank" rel="noopener noreferrer" aria-label="Truth Tracker Repository">
                                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
                             </a>
                         </div>
@@ -184,22 +189,20 @@
                             <span>ChromaDB</span>
                             <span>Next.js</span>
                         </div>
-                    </div>
+                    </article>
 
-                </div> <!-- /projects-grid end -->
-            </div> <!-- /projects-wrapper end -->
+                </div>
+            </section>
 
-            <!-- Right: Tech Stack, Quote & Stats -->
-            <div class="side-panel">
-                <!-- Tech Stack Card -->
+            <!-- Tech Stack, Quote & Stats -->
+            <aside class="side-panel">
                 <div class="tech-stack-card">
                     <div class="tech-stack-header">
                         <i class="fa-solid fa-wand-magic-sparkles icon-purple"></i>
                         <h3>Tech Stack</h3>
                     </div>
-                    
+
                     <div class="tech-grid">
-                        <!-- Python -->
                         <div class="tech-item python">
                             <div class="icon-box">
                                 <i class="fa-brands fa-python"></i>
@@ -207,23 +210,20 @@
                             <span>Python</span>
                         </div>
 
-                        <!-- NumPy -->
                         <div class="tech-item numpy">
                             <div class="icon-box">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" alt="NumPy" style="width: 28px; height: 28px;">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" alt="NumPy" class="tech-svg">
                             </div>
                             <span>NumPy</span>
                         </div>
 
-                        <!-- OpenCV -->
                         <div class="tech-item opencv">
                             <div class="icon-box">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg" alt="OpenCV" style="width: 28px; height: 28px;">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg" alt="OpenCV" class="tech-svg">
                             </div>
                             <span>OpenCV</span>
                         </div>
 
-                        <!-- JavaScript -->
                         <div class="tech-item js">
                             <div class="icon-box">
                                 <i class="fa-brands fa-js"></i>
@@ -231,36 +231,32 @@
                             <span>JavaScript</span>
                         </div>
 
-                        <!-- MediaPipe -->
                         <div class="tech-item mediapipe">
                             <div class="icon-box">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/google/google-original.svg" alt="MediaPipe" style="width: 28px; height: 28px;">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/google/google-original.svg" alt="MediaPipe" class="tech-svg">
                             </div>
                             <span>MediaPipe</span>
                         </div>
 
-                        <!-- PyTorch -->
                         <div class="tech-item pytorch">
                             <div class="icon-box">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg" alt="PyTorch" style="width: 28px; height: 28px;">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg" alt="PyTorch" class="tech-svg">
                             </div>
                             <span>PyTorch</span>
                         </div>
 
-                        <!-- PostgreSQL -->
                         <div class="tech-item postgresql">
                             <div class="icon-box">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" style="width: 28px; height: 28px;">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" class="tech-svg">
                             </div>
                             <span>PostgreSQL</span>
                         </div>
 
-                        <!-- Git & GitHub -->
                         <div class="tech-item github">
                             <div class="icon-box">
                                 <i class="fa-brands fa-github"></i>
                             </div>
-                            <span>Git & GitHub</span>
+                            <span>Git &amp; GitHub</span>
                         </div>
                     </div>
                 </div>
@@ -283,30 +279,30 @@
                     </div>
                     <div class="stat-item">
                         <h4>ML Enthusiast</h4>
-                        <p>Research & Innovation</p>
+                        <p>Research &amp; Innovation</p>
                     </div>
                     <div class="stat-item">
                         <h4>Always Learning ✦</h4>
                         <p>Growing Every Day</p>
                     </div>
                 </div>
-            </div> <!-- /side-panel end -->
+            </aside>
 
             <!-- ================= POPUPS CONTAINER ================= -->
 
             <!-- 1. ABOUT POPUP -->
             <div id="about-popup" class="popup-overlay">
                 <div class="popup-card">
-                    <a href="#" class="popup-close">&times;</a>
+                    <a href="#" class="popup-close" aria-label="Close popup">&times;</a>
                     <h2><i class="fa-regular fa-user"></i> About Me</h2>
                     <div class="popup-body">
                         <p class="lead-text">
                             I am Minahil Iftikhar, a Software Engineering student at the University of Gujrat with a strong background in software design, algorithmic problem-solving, and applied AI.
                         </p>
                         <hr>
-                        <h3>Academic Journey & Project Portfolio</h3>
+                        <h3>Academic Journey &amp; Project Portfolio</h3>
                         <p>
-                            Having completed six semesters of my Software Engineering degree, my focus spans building intelligent real-time vision pipelines, mathematical modeling (Markov Decision Processes & Bellman Equations), Finite State Machines (FSM), and relational database architectures. My hands-on experience includes C++ logic, Java Swing GUI/DSA visualizers, responsive HTML/CSS web tools, Machine Learning image segmentation, and PostgreSQL database integration.
+                            Having completed six semesters of my Software Engineering degree, my focus spans building intelligent real-time vision pipelines, mathematical modeling (Markov Decision Processes &amp; Bellman Equations), Finite State Machines (FSM), and relational database architectures. My hands-on experience includes C++ logic, Java Swing GUI/DSA visualizers, responsive HTML/CSS web tools, Machine Learning image segmentation, and PostgreSQL database integration.
                         </p>
                         <p>
                             My work bridges core software design principles with practical Computer Vision engineering—ranging from 3D joint landmark estimation and geometric vector analysis to building cost-optimal mathematical frameworks and full-stack interactive web dashboards.
@@ -314,15 +310,14 @@
                     </div>
                 </div>
             </div>
-                        
+
             <!-- 2. PROJECTS POPUP -->
             <div id="projects-popup" class="popup-overlay">
                 <div class="popup-card">
-                    <a href="#" class="popup-close">&times;</a>
+                    <a href="#" class="popup-close" aria-label="Close popup">&times;</a>
                     <h2><i class="fa-regular fa-folder"></i> Featured Projects</h2>
                     <div class="popup-body">
-                        
-                        <!-- Project 1: Mountain Vision AI -->
+
                         <div class="project-mini-card" onclick="toggleProjectDetail(this)">
                             <div class="project-header">
                                 <h4>Mountain Vision AI: Synthetic Vision-Guided Autonomous Navigation</h4>
@@ -330,12 +325,11 @@
                             </div>
                             <div class="project-details">
                                 <p>
-                                    Engineered a 1000m synthetic mountain road environment in Blender 3D for multimodal driver-POV RGB and trajectory data generation, paired with OpenCV road-curvature extraction and an MDP Bellman optimality controller for steering, velocity, and gear selection[cite: 5].
+                                    Engineered a 1000m synthetic mountain road environment in Blender 3D for multimodal driver-POV RGB and trajectory data generation, paired with OpenCV road-curvature extraction and an MDP Bellman optimality controller for steering, velocity, and gear selection.
                                 </p>
                             </div>
                         </div>
 
-                        <!-- Project 2: Truth Tracker (Capstone) -->
                         <div class="project-mini-card" onclick="toggleProjectDetail(this)">
                             <div class="project-header">
                                 <h4>Truth Tracker: RAG-Based Real-Time Fact-Checking Pipeline</h4>
@@ -343,12 +337,11 @@
                             </div>
                             <div class="project-details">
                                 <p>
-                                    Approved capstone pipeline for real-time fact-checking across English, Urdu, and Roman Urdu using FastAPI, Deep-Translator, and dynamic evidence retrieval, combining HuggingFace embeddings in ChromaDB with LangChain and Groq (Llama-3-8B)[cite: 5].
+                                    Approved capstone pipeline for real-time fact-checking across English, Urdu, and Roman Urdu using FastAPI, Deep-Translator, and dynamic evidence retrieval, combining HuggingFace embeddings in ChromaDB with LangChain and Groq (Llama-3-8B).
                                 </p>
                             </div>
                         </div>
 
-                        <!-- Project 3: Precision Docking System -->
                         <div class="project-mini-card" onclick="toggleProjectDetail(this)">
                             <div class="project-header">
                                 <h4>Vision-Guided Precision Docking System</h4>
@@ -361,10 +354,9 @@
                             </div>
                         </div>
 
-                        <!-- Project 4 -->
                         <div class="project-mini-card" onclick="toggleProjectDetail(this)">
                             <div class="project-header">
-                                <h4>Gym Pose Detector & AutoSwitch</h4>
+                                <h4>Gym Pose Detector &amp; AutoSwitch</h4>
                                 <span class="expand-icon">+</span>
                             </div>
                             <div class="project-details">
@@ -374,10 +366,9 @@
                             </div>
                         </div>
 
-                        <!-- Project 5 -->
                         <div class="project-mini-card" onclick="toggleProjectDetail(this)">
                             <div class="project-header">
-                                <h4>Software Rejuvenation & Cost Estimation Model</h4>
+                                <h4>Software Rejuvenation &amp; Cost Estimation Model</h4>
                                 <span class="expand-icon">+</span>
                             </div>
                             <div class="project-details">
@@ -387,10 +378,9 @@
                             </div>
                         </div>
 
-                        <!-- Project 6 -->
                         <div class="project-mini-card" onclick="toggleProjectDetail(this)">
                             <div class="project-header">
-                                <h4>ML Algorithms & Image Segmentation</h4>
+                                <h4>ML Algorithms &amp; Image Segmentation</h4>
                                 <span class="expand-icon">+</span>
                             </div>
                             <div class="project-details">
@@ -400,7 +390,6 @@
                             </div>
                         </div>
 
-                        <!-- Project 7 -->
                         <div class="project-mini-card" onclick="toggleProjectDetail(this)">
                             <div class="project-header">
                                 <h4>Daily Fitness Log Interface</h4>
@@ -413,7 +402,6 @@
                             </div>
                         </div>
 
-                        <!-- Project 8 -->
                         <div class="project-mini-card" onclick="toggleProjectDetail(this)">
                             <div class="project-header">
                                 <h4>DSA Visualizer</h4>
@@ -426,7 +414,6 @@
                             </div>
                         </div>
 
-                        <!-- Project 9 -->
                         <div class="project-mini-card" onclick="toggleProjectDetail(this)">
                             <div class="project-header">
                                 <h4>Java Glassmorphism Login System</h4>
@@ -439,7 +426,6 @@
                             </div>
                         </div>
 
-                        <!-- Project 10 -->
                         <div class="project-mini-card" onclick="toggleProjectDetail(this)">
                             <div class="project-header">
                                 <h4>Rock Paper Scissors Game</h4>
@@ -452,7 +438,6 @@
                             </div>
                         </div>
 
-                        <!-- Project 11 -->
                         <div class="project-mini-card" onclick="toggleProjectDetail(this)">
                             <div class="project-header">
                                 <h4>Departmental Timetable Web App</h4>
@@ -472,17 +457,17 @@
             <!-- 3. SKILLS POPUP -->
             <div id="skills-popup" class="popup-overlay">
                 <div class="popup-card">
-                    <a href="#" class="popup-close">&times;</a>
+                    <a href="#" class="popup-close" aria-label="Close popup">&times;</a>
                     <h2><i class="fa-solid fa-code"></i> Technical Skills</h2>
                     <div class="popup-body">
-                        <h3>Languages & Frameworks</h3>
+                        <h3>Languages &amp; Frameworks</h3>
                         <p>Python, C++, Java, JavaScript, HTML5/CSS3, PyTorch, Streamlit</p>
-                        
-                        <h3>Computer Vision & AI/ML</h3>
-                        <p>OpenCV, MediaPipe (Pose & Landmark Estimation), Image Segmentation (K-Means/K-NN), Vector Geometry & Trigonometry, Markov Decision Processes (MDP)</p>
 
-                        <h3>Core Domains & Databases</h3>
-                        <p>Data Structures & Algorithms, Object-Oriented Programming, Web Development, Finite State Machines (FSM), PostgreSQL / Database Architecture, Software Engineering Principles</p>
+                        <h3>Computer Vision &amp; AI/ML</h3>
+                        <p>OpenCV, MediaPipe (Pose &amp; Landmark Estimation), Image Segmentation (K-Means/K-NN), Vector Geometry &amp; Trigonometry, Markov Decision Processes (MDP)</p>
+
+                        <h3>Core Domains &amp; Databases</h3>
+                        <p>Data Structures &amp; Algorithms, Object-Oriented Programming, Web Development, Finite State Machines (FSM), PostgreSQL / Database Architecture, Software Engineering Principles</p>
                     </div>
                 </div>
             </div>
@@ -490,18 +475,18 @@
             <!-- 4. EXPERIENCE POPUP -->
             <div id="experience-popup" class="popup-overlay">
                 <div class="popup-card">
-                    <a href="#" class="popup-close">&times;</a>
-                    <h2><i class="fa-solid fa-briefcase"></i> Experience & Academic Work</h2>
+                    <a href="#" class="popup-close" aria-label="Close popup">&times;</a>
+                    <h2><i class="fa-solid fa-briefcase"></i> Experience &amp; Academic Work</h2>
                     <div class="popup-body">
-                        <h3>Academic Experience & Project Engineering</h3>
-                        <p><strong>Computer Vision & Applied AI Pipeline Engineering</strong></p>
+                        <h3>Academic Experience &amp; Project Engineering</h3>
+                        <p><strong>Computer Vision &amp; Applied AI Pipeline Engineering</strong></p>
                         <p>Designed and deployed real-time human pose detection and automated state tracking systems using MediaPipe, OpenCV, and Finite State Machines (FSM), including persistent relational logging via PostgreSQL.</p>
-                        
-                        <p style="margin-top: 12px;"><strong>Research & Mathematical System Modeling</strong></p>
+
+                        <p class="mt-3"><strong>Research &amp; Mathematical System Modeling</strong></p>
                         <p>Formulated Markov Decision Process (MDP) models and Bellman optimality equations for cost-optimal software rejuvenation and vision-based autonomous decision frameworks in PyTorch and Streamlit.</p>
-                        
-                        <p style="margin-top: 12px;"><strong>Core Software Architecture & Full-Stack Systems</strong></p>
-                        <p>Built end-to-end desktop and web applications across six semesters, implementing Data Structures & Algorithms, Object-Oriented Design (Java/C++), and interactive GUI/UX layouts.</p>
+
+                        <p class="mt-3"><strong>Core Software Architecture &amp; Full-Stack Systems</strong></p>
+                        <p>Built end-to-end desktop and web applications across six semesters, implementing Data Structures &amp; Algorithms, Object-Oriented Design (Java/C++), and interactive GUI/UX layouts.</p>
                     </div>
                 </div>
             </div>
@@ -509,13 +494,13 @@
             <!-- 5. EDUCATION POPUP -->
             <div id="education-popup" class="popup-overlay">
                 <div class="popup-card">
-                    <a href="#" class="popup-close">&times;</a>
+                    <a href="#" class="popup-close" aria-label="Close popup">&times;</a>
                     <h2><i class="fa-solid fa-graduation-cap"></i> Academic Details</h2>
                     <div class="popup-body">
                         <div class="project-mini-card">
                             <h4>BS Software Engineering</h4>
-                            <p><strong>University of Gujrat</strong> (Completed 6 Semesters)[cite: 5]</p>
-                            <p>Current CGPA: <strong>3.25</strong> | 6th Semester SGPA: <strong>3.9</strong>[cite: 5]</p>
+                            <p><strong>University of Gujrat</strong> (Completed 6 Semesters)</p>
+                            <p>Current CGPA: <strong>3.25</strong> | 6th Semester SGPA: <strong>3.9</strong></p>
                         </div>
                         <div class="project-mini-card">
                             <h4>ICS (Intermediate in Computer Science)</h4>
@@ -534,45 +519,41 @@
             <!-- 6. CONTACT POPUP -->
             <div id="contact-popup" class="popup-overlay">
                 <div class="popup-card">
-                    <a href="#" class="popup-close">&times;</a>
+                    <a href="#" class="popup-close" aria-label="Close popup">&times;</a>
                     <h2><i class="fa-regular fa-envelope"></i> Get In Touch</h2>
                     <div class="popup-body">
                         <p class="lead-text">I am always open to discussing new research opportunities, software engineering projects, or academic collaborations!</p>
-                        
+
                         <div class="contact-grid">
-                            <!-- Location -->
                             <div class="contact-item">
                                 <i class="fa-solid fa-location-dot contact-icon"></i>
                                 <div>
                                     <strong>Location</strong>
-                                    <p>Pakistan[cite: 5]</p>
+                                    <p>Pakistan</p>
                                 </div>
                             </div>
 
-                            <!-- Email -->
                             <div class="contact-item">
                                 <i class="fa-regular fa-envelope contact-icon"></i>
                                 <div>
                                     <strong>Email</strong>
-                                    <p><a href="mailto:minahil.iftikhr14@gmail.com">minahil.iftikhr14@gmail.com[cite: 5]</a></p>
+                                    <p><a href="mailto:minahil.iftikhr14@gmail.com">minahil.iftikhr14@gmail.com</a></p>
                                 </div>
                             </div>
 
-                            <!-- LinkedIn -->
                             <div class="contact-item">
                                 <i class="fa-brands fa-linkedin-in contact-icon"></i>
                                 <div>
                                     <strong>LinkedIn</strong>
-                                    <p><a href="https://www.linkedin.com/in/minahil-iftikhar-857306404" target="_blank">Connect on LinkedIn <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.75rem;"></i></a></p>
+                                    <p><a href="https://www.linkedin.com/in/minahil-iftikhar-857306404" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <i class="fa-solid fa-arrow-up-right-from-square external-icon-sm"></i></a></p>
                                 </div>
                             </div>
 
-                            <!-- GitHub -->
                             <div class="contact-item">
                                 <i class="fa-brands fa-github contact-icon"></i>
                                 <div>
                                     <strong>GitHub</strong>
-                                    <p><a href="https://github.com/minahiliftikhar14" target="_blank">View Repositories <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.75rem;"></i></a></p>
+                                    <p><a href="https://github.com/minahiliftikhar14" target="_blank" rel="noopener noreferrer">View Repositories <i class="fa-solid fa-arrow-up-right-from-square external-icon-sm"></i></a></p>
                                 </div>
                             </div>
                         </div>
@@ -583,74 +564,64 @@
             <!-- 7. CERTIFICATES POPUP -->
             <div id="certificates-popup" class="popup-overlay">
                 <div class="popup-card">
-                    <a href="#" class="popup-close">&times;</a>
-                    <h2><i class="fa-solid fa-certificate"></i> Certifications & Learning</h2>
+                    <a href="#" class="popup-close" aria-label="Close popup">&times;</a>
+                    <h2><i class="fa-solid fa-certificate"></i> Certifications &amp; Learning</h2>
                     <div class="popup-body">
-                         <!-- Certificate Item: Google The Nuts and Bolts of Machine Learning-->
                         <div class="project-mini-card">
                             <h4>The Nuts and Bolts of Machine Learning</h4>
-                            <p>Issued by: <strong>Google / Coursera</strong>[cite: 5]</p>
+                            <p>Issued by: <strong>Google / Coursera</strong></p>
                             <p>
-                                <a href="https://www.coursera.org/account/accomplishments/certificate/8195MPPB6CIA" 
-                                   target="_blank" 
-                                   style="color: #956CE6; font-weight: bold; text-decoration: underline;">
+                                <a href="https://www.coursera.org/account/accomplishments/certificate/8195MPPB6CIA" target="_blank" rel="noopener noreferrer" class="credential-link">
                                     Verify Credential <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                 </a>
                             </p>
                         </div>
-                        <!-- Certificate Item: Google AI Essentials -->
+
                         <div class="project-mini-card">
                             <h4>Google AI Fundamentals</h4>
-                            <p>Issued by: <strong>Google / Coursera</strong>[cite: 5]</p>
+                            <p>Issued by: <strong>Google / Coursera</strong></p>
                             <p>
-                                <a href="https://www.coursera.org/account/accomplishments/certificate/QHL263RPU5WZ" 
-                                   target="_blank" 
-                                   style="color: #956CE6; font-weight: bold; text-decoration: underline;">
+                                <a href="https://www.coursera.org/account/accomplishments/certificate/QHL263RPU5WZ" target="_blank" rel="noopener noreferrer" class="credential-link">
                                     Verify Credential <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                 </a>
                             </p>
                         </div>
-                        <!-- Certificate Item 1 -->
+
                         <div class="project-mini-card">
                             <h4>Google Cyber Security / Coursera Specialization</h4>
-                            <p>Issued by: <strong>Google / Coursera</strong>[cite: 5]</p>
+                            <p>Issued by: <strong>Google / Coursera</strong></p>
                             <p>
-                                <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/G35MRL6P6E2B" 
-                                   target="_blank" 
-                                   style="color: #956CE6; font-weight: bold; text-decoration: underline;">
+                                <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/G35MRL6P6E2B" target="_blank" rel="noopener noreferrer" class="credential-link">
                                     Verify Credential <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                 </a>
                             </p>
                         </div>
+
                         <div class="project-mini-card">
                             <h4>Google / Job Search With AI</h4>
                             <p>Issued by: <strong>Google / Coursera</strong></p>
                             <p>
-                                <a href="https://www.coursera.org/account/accomplishments/certificate/RXL51QX4BG8D" 
-                                   target="_blank" 
-                                   style="color: #956CE6; font-weight: bold; text-decoration: underline;">
+                                <a href="https://www.coursera.org/account/accomplishments/certificate/RXL51QX4BG8D" target="_blank" rel="noopener noreferrer" class="credential-link">
                                     Verify Credential <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                 </a>
                             </p>
                         </div>
+
                         <div class="project-mini-card">
                             <h4>Google / Build Dynamic UI for Websites</h4>
                             <p>Issued by: <strong>Google / Coursera</strong></p>
                             <p>
-                                <a href="https://www.coursera.org/account/accomplishments/certificate/5TB5YM1CJBZL" 
-                                   target="_blank" 
-                                   style="color: #956CE6; font-weight: bold; text-decoration: underline;">
+                                <a href="https://www.coursera.org/account/accomplishments/certificate/5TB5YM1CJBZL" target="_blank" rel="noopener noreferrer" class="credential-link">
                                     Verify Credential <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                 </a>
                             </p>
                         </div>
+
                         <div class="project-mini-card">
                             <h4>Google / Google UX Design</h4>
-                            <p>Issued by: <strong>Google / Coursera</strong>[cite: 5]</p>
+                            <p>Issued by: <strong>Google / Coursera</strong></p>
                             <p>
-                                <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/XSZ6174ZWD91" 
-                                   target="_blank" 
-                                   style="color: #956CE6; font-weight: bold; text-decoration: underline;">
+                                <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/XSZ6174ZWD91" target="_blank" rel="noopener noreferrer" class="credential-link">
                                     Verify Credential <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                 </a>
                             </p>
@@ -668,36 +639,60 @@
             const themeToggleBtn = document.getElementById('theme-toggle');
             const themeIcon = document.getElementById('theme-icon');
 
-            if (!themeToggleBtn || !themeIcon) return;
+            if (themeToggleBtn && themeIcon) {
+                const savedTheme = localStorage.getItem('theme');
+                if (savedTheme === 'dark') {
+                    document.body.classList.add('dark-theme');
+                    themeIcon.className = 'fa-solid fa-sun';
+                } else {
+                    document.body.classList.remove('dark-theme');
+                    themeIcon.className = 'fa-regular fa-moon';
+                }
 
-            // 1. Initial State Check from LocalStorage
-            const savedTheme = localStorage.getItem('theme');
-            if (savedTheme === 'dark') {
-                document.body.classList.add('dark-theme');
-                themeIcon.className = 'fa-solid fa-sun';
-            } else {
-                document.body.classList.remove('dark-theme');
-                themeIcon.className = 'fa-regular fa-moon';
+                themeToggleBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.body.classList.toggle('dark-theme');
+                    const isDark = document.body.classList.contains('dark-theme');
+
+                    if (isDark) {
+                        themeIcon.className = 'fa-solid fa-sun';
+                        localStorage.setItem('theme', 'dark');
+                    } else {
+                        themeIcon.className = 'fa-regular fa-moon';
+                        localStorage.setItem('theme', 'light');
+                    }
+                });
             }
 
-            // 2. Click Event Listener
-            themeToggleBtn.addEventListener('click', (e) => {
-                e.preventDefault();
-                document.body.classList.toggle('dark-theme');
-                
-                const isDark = document.body.classList.contains('dark-theme');
+            const navToggle = document.getElementById('mobile-nav-toggle');
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
 
-                if (isDark) {
-                    themeIcon.className = 'fa-solid fa-sun';
-                    localStorage.setItem('theme', 'dark');
-                } else {
-                    themeIcon.className = 'fa-regular fa-moon';
-                    localStorage.setItem('theme', 'light');
-                }
-            });
+            function closeDrawer() {
+                if (!sidebar || !navToggle) return;
+                sidebar.classList.remove('open');
+                navToggle.setAttribute('aria-expanded', 'false');
+                if (backdrop) backdrop.classList.remove('active');
+            }
+
+            if (navToggle && sidebar) {
+                navToggle.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const isOpen = sidebar.classList.toggle('open');
+                    navToggle.setAttribute('aria-expanded', String(isOpen));
+                    if (backdrop) backdrop.classList.toggle('active', isOpen);
+                });
+
+                sidebar.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', closeDrawer);
+                });
+            }
+
+            if (backdrop) {
+                backdrop.addEventListener('click', closeDrawer);
+            }
         });
 
-        // Toggle function for expandable projects
         function toggleProjectDetail(card) {
             card.classList.toggle('active');
         }
