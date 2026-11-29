@@ -3,42 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects & Research Portfolio - Minnahil Iftikhar</title>
+    <title>Projects &amp; Research Portfolio - Minahil Iftikhar</title>
     <link rel="icon" type="image/png" href="favicon1.png">
-    
+
     <!-- Google Fonts & FontAwesome Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 
-    <!-- Square & Sleek Card Custom Styling -->
+    <!-- Projects Page Layout & Mobile Responsiveness -->
     <style>
-        /* Projects Grid Layout */
-        .projects-grid {
-            display: grid !important;
-            grid-template-columns: repeat(2, 1fr) !important;
-            gap: 24px !important;
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.65rem, 4vw, 2rem);
+            color: var(--primary);
+            line-height: 1.2;
         }
 
-        /* Compact & Crisp Project Card */
+        .page-subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .page-divider {
+            border: none;
+            border-top: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+
+        .projects-section {
+            margin-bottom: 40px;
+        }
+
+        .projects-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            width: 100%;
+        }
+
         .projects-grid .project-card {
-            border-radius: 10px !important;
-            padding: 16px !important;
-            display: flex !important;
-            flex-direction: column !important;
-            justify-content: space-between !important;
+            border-radius: 10px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
             background: var(--bg-card, #ffffff);
             border: 1px solid var(--border-color, #e2e8f0);
+            min-width: 0;
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
-        /* Horizontal Featured / Capstone Banner Alignment */
         .featured-banner-card {
             display: grid;
-            grid-template-columns: 320px 1fr;
+            grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
             gap: 25px;
             padding: 20px;
             align-items: center;
+            min-width: 0;
         }
 
         .featured-banner-card .project-img-box {
@@ -53,48 +80,63 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            display: block;
         }
 
-        /* Perfect Square Image Container for Grid Items */
+        .banner-title {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .banner-desc {
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+            color: var(--text-muted);
+        }
+
+        .banner-tags {
+            margin-bottom: 15px;
+        }
+
+        .repo-btn {
+            display: inline-flex;
+            font-size: 13px;
+            padding: 8px 18px;
+        }
+
         .projects-grid .project-img-box {
-            width: 100% !important;
-            aspect-ratio: 1 / 1 !important;
-            height: auto !important;
-            max-height: 240px !important;
-            border-radius: 8px !important;
-            overflow: hidden !important;
-            margin-bottom: 14px !important;
-            position: relative !important;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            height: auto;
+            max-height: 240px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 14px;
+            position: relative;
         }
 
         .projects-grid .project-img-box img {
-            width: 100% !important;
-            height: 100% !important;
-            object-fit: cover !important;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
 
-        /* Responsive Stacking for Banner on Smaller Screens */
-        @media (max-width: 768px) {
-            .projects-grid {
-                grid-template-columns: 1fr !important;
-            }
-            .featured-banner-card {
-                grid-template-columns: 1fr;
-            }
-            .featured-banner-card .project-img-box {
-                height: 200px;
-            }
+        .projects-grid .project-card p {
+            height: auto;
+            min-height: 0;
         }
 
         /* ==========================================
            DARK THEME OVERRIDES FOR PROJECTS PAGE
            ========================================== */
         body.dark-theme {
-            background-color: #0d0a1a !important;
-            color: #e6e4f0 !important;
+            background-color: #0d0a1a;
+            color: #e6e4f0;
         }
 
-        /* Base Cards & Elements Dark Mode */
         body.dark-theme .sidebar,
         body.dark-theme .hero-card,
         body.dark-theme .tech-card,
@@ -104,137 +146,200 @@
         body.dark-theme .project-mini-card,
         body.dark-theme .popup-card,
         body.dark-theme .tech-stack-card,
-        body.dark-theme .stats-bar {
-            background-color: #171329 !important;
-            border-color: rgba(255, 255, 255, 0.08) !important;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3) !important;
+        body.dark-theme .stats-bar,
+        body.dark-theme .mobile-nav-toggle {
+            background-color: #171329;
+            border-color: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
         }
 
-        /* Headings & Text Highlighting */
-        body.dark-theme h1, 
-        body.dark-theme h2, 
-        body.dark-theme h3, 
+        body.dark-theme .mobile-nav-toggle {
+            color: #ffffff;
+        }
+
+        body.dark-theme h1,
+        body.dark-theme h2,
+        body.dark-theme h3,
         body.dark-theme h4,
         body.dark-theme strong,
         body.dark-theme .stat-item h4,
-        body.dark-theme .repo-title {
-            color: #ffffff !important;
+        body.dark-theme .repo-title,
+        body.dark-theme .banner-title {
+            color: #ffffff;
         }
 
         body.dark-theme p,
         body.dark-theme .lead-text,
         body.dark-theme .nav-item,
-        body.dark-theme .repo-desc {
-            color: #b8b3d1 !important;
+        body.dark-theme .repo-desc,
+        body.dark-theme .page-subtitle,
+        body.dark-theme .banner-desc {
+            color: #b8b3d1;
         }
 
-        /* Active & Hover States */
         body.dark-theme .nav-item.active,
         body.dark-theme .nav-item:hover {
-            background: rgba(149, 108, 230, 0.2) !important;
-            color: #956CE6 !important;
+            background: rgba(149, 108, 230, 0.2);
+            color: #956CE6;
+        }
+
+        /* ==========================================
+           MOBILE & TABLET RESPONSIVENESS
+           ========================================== */
+        @media screen and (max-width: 900px) {
+            .featured-banner-card {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .featured-banner-card .project-img-box {
+                height: 200px;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            .top-header {
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .header-left {
+                display: flex;
+                align-items: flex-start;
+                gap: 12px;
+                min-width: 0;
+            }
+
+            .page-divider {
+                margin-bottom: 22px;
+            }
+
+            .projects-section {
+                margin-bottom: 28px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .featured-banner-card {
+                padding: 14px;
+            }
+
+            .repo-btn {
+                width: 100%;
+                justify-content: center;
+            }
         }
     </style>
 </head>
 <body>
 
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
     <div class="app-container">
-        
+
         <!-- Left Sidebar -->
-        <aside class="sidebar">
+        <aside class="sidebar" id="sidebar">
             <div class="sidebar-top">
                 <div class="logo">M<span>✦</span></div>
-                <nav class="nav-links">
+                <nav class="nav-links" aria-label="Primary Navigation">
                     <a href="index.html" class="nav-item">
-                        <i class="fa-solid fa-house"></i> Home
+                        <i class="fa-solid fa-house"></i> <span>Home</span>
                     </a>
                     <a href="index.html#about-popup" class="nav-item">
-                        <i class="fa-regular fa-user"></i> About
+                        <i class="fa-regular fa-user"></i> <span>About</span>
                     </a>
                     <a href="projects.html" class="nav-item active">
-                        <i class="fa-solid fa-folder"></i> Projects
+                        <i class="fa-solid fa-folder"></i> <span>Projects</span>
                     </a>
-                    <a href="#certificates-popup" class="nav-item">
-                        <i class="fa-solid fa-graduation-cap"></i> Education
+                    <a href="index.html#education-popup" class="nav-item">
+                        <i class="fa-solid fa-graduation-cap"></i> <span>Education</span>
                     </a>
                     <a href="index.html#contact-popup" class="nav-item">
-                        <i class="fa-regular fa-envelope"></i> Contact
+                        <i class="fa-regular fa-envelope"></i> <span>Contact</span>
                     </a>
                 </nav>
             </div>
 
             <div class="sidebar-bottom">
                 <div class="social-links">
-                    <a href="https://github.com/minahiliftikhar14" target="_blank"><i class="fa-brands fa-github"></i></a>
-                    <a href="https://linkedin.com/in/minahil-iftikhar-857306404" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
-                    <a href="mailto:minahil.iftikhar14@gmail.com"><i class="fa-regular fa-envelope"></i></a>
+                    <a href="https://github.com/minahiliftikhar14" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://linkedin.com/in/minahil-iftikhar-857306404" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="mailto:minahil.iftikhar14@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
                 </div>
             </div>
         </aside>
 
         <!-- Main Content Area -->
         <main class="main-content">
-            
+
             <!-- Top Header -->
             <header class="top-header">
-                <div>
-                    <h1 style="font-family: 'Playfair Display', serif; font-size: 32px; color: var(--primary);">Projects & Research Portfolio</h1>
-                    <p style="color: var(--text-muted); font-size: 14px;">Software Engineering & Real-Time ML System Implementations</p>
+                <div class="header-left">
+                    <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle Menu" aria-expanded="false">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div>
+                        <h1 class="page-title">Projects &amp; Research Portfolio</h1>
+                        <p class="page-subtitle">Software Engineering &amp; Real-Time ML System Implementations</p>
+                    </div>
                 </div>
                 <div class="header-actions">
-                    <button class="theme-toggle theme-btn" id="theme-toggle" aria-label="Toggle Theme">
+                    <button type="button" class="theme-toggle theme-btn" id="theme-toggle" aria-label="Toggle Theme">
                         <i class="fa-solid fa-moon" id="theme-icon"></i>
                     </button>
                 </div>
             </header>
 
-            <hr style="border: none; border-top: 1px solid var(--border-color); margin-bottom: 30px;">
+            <hr class="page-divider">
 
             <!-- 1. Featured Research Project (Mountain Vision AI) -->
-            <section style="margin-bottom: 40px;">
+            <section class="projects-section">
                 <div class="section-header">
                     <h2><i class="fa-solid fa-microscope icon-purple"></i> Featured Research Project</h2>
                 </div>
 
-                <div class="project-card featured-banner-card">
+                <article class="project-card featured-banner-card">
                     <div class="project-img-box">
                         <img src="MoutainVision.jpeg" alt="Mountain Vision AI">
                     </div>
                     <div>
-                        <h3 style="font-size: 18px; margin-bottom: 8px; color: var(--primary);">Mountain Vision AI: Synthetic Vision-Guided Autonomous Navigation System</h3>
-                        <p style="height: auto; font-size: 13px; line-height: 1.6; margin-bottom: 12px;">
-                            Engineered a 1000m synthetic mountain road environment in Blender 3D for multimodal driver-POV RGB and trajectory data generation, paired with OpenCV road-curvature extraction (HSV, Gaussian filtering, Canny edge detection) and an MDP Bellman optimality controller for steering, velocity, and gear selection[cite: 6].
+                        <h3 class="banner-title">Mountain Vision AI: Synthetic Vision-Guided Autonomous Navigation System</h3>
+                        <p class="banner-desc">
+                            Engineered a 1000m synthetic mountain road environment in Blender 3D for multimodal driver-POV RGB and trajectory data generation, paired with OpenCV road-curvature extraction (HSV, Gaussian filtering, Canny edge detection) and an MDP Bellman optimality controller for steering, velocity, and gear selection.
                         </p>
-                        <div class="tags" style="margin-bottom: 15px;">
+                        <div class="tags banner-tags">
                             <span>OpenCV</span>
                             <span>Blender 3D</span>
-                            <span>MDP & Bellman</span>
+                            <span>MDP &amp; Bellman</span>
                             <span>Python</span>
-                            <span>NumPy & Pandas</span>
+                            <span>NumPy &amp; Pandas</span>
                         </div>
-                        <a href="https://github.com/minahiliftikhar14/Mountain-Vision-Ai.git" target="_blank" class="btn-primary" style="display: inline-flex; font-size: 13px; padding: 8px 18px;">
+                        <a href="https://github.com/minahiliftikhar14/Mountain-Vision-Ai.git" target="_blank" rel="noopener noreferrer" class="btn-primary repo-btn">
                             <i class="fa-brands fa-github"></i> View GitHub Repository
                         </a>
                     </div>
-                </div>
+                </article>
             </section>
 
             <!-- 2. Final Year Capstone Project (Truth Tracker) -->
-            <section style="margin-bottom: 40px;">
+            <section class="projects-section">
                 <div class="section-header">
                     <h2><i class="fa-solid fa-graduation-cap icon-purple"></i> Final Year Capstone Project</h2>
                 </div>
 
-                <div class="project-card featured-banner-card">
+                <article class="project-card featured-banner-card">
                     <div class="project-img-box">
                         <img src="TruthTracker.jpeg" alt="Truth Tracker RAG Pipeline">
                     </div>
                     <div>
-                        <h3 style="font-size: 18px; margin-bottom: 8px; color: var(--primary);">Truth Tracker: RAG-Based Real-Time Fact-Checking Pipeline</h3>
-                        <p style="height: auto; font-size: 13px; line-height: 1.6; margin-bottom: 12px;">
-                            Approved capstone pipeline for real-time fact-checking across English, Urdu, and Roman Urdu using FastAPI, Deep-Translator, and live web/news retrieval[cite: 6]. Combines HuggingFace embeddings (all-MiniLM-L6-v2) in ChromaDB with LangChain and Groq (Llama-3-8B) for structured claim verdicts[cite: 6].
+                        <h3 class="banner-title">Truth Tracker: RAG-Based Real-Time Fact-Checking Pipeline</h3>
+                        <p class="banner-desc">
+                            Approved capstone pipeline for real-time fact-checking across English, Urdu, and Roman Urdu using FastAPI, Deep-Translator, and live web/news retrieval. Combines HuggingFace embeddings (all-MiniLM-L6-v2) in ChromaDB with LangChain and Groq (Llama-3-8B) for structured claim verdicts.
                         </p>
-                        <div class="tags" style="margin-bottom: 15px;">
+                        <div class="tags banner-tags">
                             <span>FastAPI</span>
                             <span>LangChain</span>
                             <span>ChromaDB</span>
@@ -242,189 +347,189 @@
                             <span>Groq API</span>
                             <span>PostgreSQL</span>
                         </div>
-                        <a href="https://github.com/minahiliftikhar14/Truth-Tracker-RAG.git" target="_blank" class="btn-primary" style="display: inline-flex; font-size: 13px; padding: 8px 18px;">
+                        <a href="https://github.com/minahiliftikhar14/Truth-Tracker-RAG.git" target="_blank" rel="noopener noreferrer" class="btn-primary repo-btn">
                             <i class="fa-brands fa-github"></i> View GitHub Repository
                         </a>
                     </div>
-                </div>
+                </article>
             </section>
 
             <!-- 3. Computer Vision & AI Systems Grid -->
-            <section style="margin-bottom: 40px;">
+            <section class="projects-section">
                 <div class="section-header">
-                    <h2><i class="fa-solid fa-eye icon-purple"></i> Computer Vision & AI Systems</h2>
+                    <h2><i class="fa-solid fa-eye icon-purple"></i> Computer Vision &amp; AI Systems</h2>
                 </div>
 
                 <div class="projects-grid">
 
                     <!-- 1. Vision-Guided Precision Docking System -->
-                    <div class="project-card">
+                    <article class="project-card">
                         <div class="project-img-box">
                             <img src="DroneDocking.jpeg" alt="Vision-Guided Precision Docking System">
-                            <a href="https://github.com/minahiliftikhar14/vision-guided-precision-docking.git" target="_blank" class="external-link" title="View Code">
+                            <a href="https://github.com/minahiliftikhar14/vision-guided-precision-docking.git" target="_blank" rel="noopener noreferrer" class="external-link" aria-label="Vision-Guided Precision Docking System Code">
                                 <i class="fa-brands fa-github"></i>
                             </a>
                         </div>
                         <h3>Vision-Guided Precision Docking System</h3>
-                        <p>Two-layer OpenCV perception pipeline extracting 4D state vectors with a Streamlit HUD and Dynamic Programming MDP/Bellman solver to suppress spatial drift and control flutter[cite: 6].</p>
+                        <p>Two-layer OpenCV perception pipeline extracting 4D state vectors with a Streamlit HUD and Dynamic Programming MDP/Bellman solver to suppress spatial drift and control flutter.</p>
                         <div class="tags">
                             <span>OpenCV</span>
-                            <span>MDP & Bellman</span>
+                            <span>MDP &amp; Bellman</span>
                             <span>Python</span>
                             <span>Streamlit</span>
                             <span>Control Theory</span>
                         </div>
-                    </div>
+                    </article>
 
                     <!-- 2. Gym Pose Detector -->
-                    <div class="project-card">
+                    <article class="project-card">
                         <div class="project-img-box">
                             <img src="Gym-Pose-Detector.jpeg" alt="Gym Pose Detector">
-                            <a href="https://github.com/minahiliftikhar14/Gym-Pose-Detector-AutoSwitch" target="_blank" class="external-link" title="View Code">
+                            <a href="https://github.com/minahiliftikhar14/Gym-Pose-Detector-AutoSwitch" target="_blank" rel="noopener noreferrer" class="external-link" aria-label="Gym Pose Detector Code">
                                 <i class="fa-brands fa-github"></i>
                             </a>
                         </div>
                         <h3>Gym-Pose-Detector-AutoSwitch</h3>
-                        <p>Real-time pose estimation using OpenCV and MediaPipe (33 3D landmarks, 3-point joint angles) with an FSM for multi-exercise auto-switching and PostgreSQL logging via psycopg2[cite: 6].</p>
+                        <p>Real-time pose estimation using OpenCV and MediaPipe (33 3D landmarks, 3-point joint angles) with an FSM for multi-exercise auto-switching and PostgreSQL logging via psycopg2.</p>
                         <div class="tags">
                             <span>OpenCV</span>
                             <span>MediaPipe</span>
                             <span>PostgreSQL</span>
                             <span>Python</span>
                         </div>
-                    </div>
+                    </article>
 
                     <!-- 3. Cost-Optimal Software Rejuvenation Model -->
-                    <div class="project-card">
+                    <article class="project-card">
                         <div class="project-img-box">
                             <img src="project1.jpg" alt="Cost-Optimal Software Rejuvenation">
-                            <a href="https://github.com/minahiliftikhar14/cost-optimal-software-rejuvenation" target="_blank" class="external-link" title="View Code">
+                            <a href="https://github.com/minahiliftikhar14/cost-optimal-software-rejuvenation" target="_blank" rel="noopener noreferrer" class="external-link" aria-label="Cost-Optimal Software Rejuvenation Code">
                                 <i class="fa-brands fa-github"></i>
                             </a>
                         </div>
                         <h3>cost-optimal-software-rejuvenation</h3>
-                        <p>Dual-component engine with a telemetry classifier and Dynamic Programming MDP/Bellman solver (&gamma; = 0.90) paired with a 15-step Streamlit simulator to minimize failure costs[cite: 6].</p>
+                        <p>Dual-component engine with a telemetry classifier and Dynamic Programming MDP/Bellman solver (&gamma; = 0.90) paired with a 15-step Streamlit simulator to minimize failure costs.</p>
                         <div class="tags">
                             <span>Python</span>
                             <span>Markov Chains</span>
                             <span>Bellman Equation</span>
                             <span>Streamlit</span>
                         </div>
-                    </div>
+                    </article>
 
                     <!-- 4. ML & Image Segmentation -->
-                    <div class="project-card">
+                    <article class="project-card">
                         <div class="project-img-box">
                             <img src="ml-segmentation-preview.jpg" alt="ML Algorithms and Image Segmentation">
-                            <a href="https://github.com/minahiliftikhar14/ML-Algorithms-and-Image-Segmentation" target="_blank" class="external-link" title="View Code">
+                            <a href="https://github.com/minahiliftikhar14/ML-Algorithms-and-Image-Segmentation" target="_blank" rel="noopener noreferrer" class="external-link" aria-label="ML Algorithms and Image Segmentation Code">
                                 <i class="fa-brands fa-github"></i>
                             </a>
                         </div>
                         <h3>ML-Algorithms-and-Image-Segmentation</h3>
-                        <p>Iterative K-Means clustering (K = 20) on RGB pixel arrays for color image segmentation and K-NN classification on feature vectors using OpenCV, Scikit-Learn, and Matplotlib[cite: 6].</p>
+                        <p>Iterative K-Means clustering (K = 20) on RGB pixel arrays for color image segmentation and K-NN classification on feature vectors using OpenCV, Scikit-Learn, and Matplotlib.</p>
                         <div class="tags">
                             <span>Jupyter Notebook</span>
                             <span>OpenCV</span>
                             <span>K-Means</span>
                             <span>Scikit-Learn</span>
                         </div>
-                    </div>
+                    </article>
 
                 </div>
             </section>
 
             <!-- 4. Software Engineering & Academic Works Grid -->
-            <section>
+            <section class="projects-section">
                 <div class="section-header">
-                    <h2><i class="fa-solid fa-code-branch icon-purple"></i> Software Engineering & Academic Works</h2>
+                    <h2><i class="fa-solid fa-code-branch icon-purple"></i> Software Engineering &amp; Academic Works</h2>
                 </div>
 
                 <div class="projects-grid">
 
                     <!-- 1. Java DSA Visualizer -->
-                    <div class="project-card">
+                    <article class="project-card">
                         <div class="project-img-box">
                             <img src="project3.jpg" alt="Java DSA Visualizer">
-                            <a href="https://github.com/minahiliftikhar14/java-dsa-visualizer" target="_blank" class="external-link" title="View Code">
+                            <a href="https://github.com/minahiliftikhar14/java-dsa-visualizer" target="_blank" rel="noopener noreferrer" class="external-link" aria-label="Java DSA Visualizer Code">
                                 <i class="fa-brands fa-github"></i>
                             </a>
                         </div>
                         <h3>java-dsa-visualizer</h3>
-                        <p>An interactive Java Swing GUI dashboard visualizing core Data Structures and Algorithms including Dijkstra's Shortest Path, Binary Search Trees, Stacks, and Queues[cite: 9].</p>
+                        <p>An interactive Java Swing GUI dashboard visualizing core Data Structures and Algorithms including Dijkstra's Shortest Path, Binary Search Trees, Stacks, and Queues.</p>
                         <div class="tags">
                             <span>Java</span>
                             <span>Swing/AWT</span>
                             <span>DSA</span>
                         </div>
-                    </div>
+                    </article>
 
                     <!-- 2. Daily Fitness Log -->
-                    <div class="project-card">
+                    <article class="project-card">
                         <div class="project-img-box">
                             <img src="project2.jpg" alt="Daily Fitness Log">
-                            <a href="https://github.com/minahiliftikhar14/daily-fitness-log" target="_blank" class="external-link" title="View Code">
+                            <a href="https://github.com/minahiliftikhar14/daily-fitness-log" target="_blank" rel="noopener noreferrer" class="external-link" aria-label="Daily Fitness Log Code">
                                 <i class="fa-brands fa-github"></i>
                             </a>
                         </div>
                         <h3>daily-fitness-log</h3>
-                        <p>An interactive web application for tracking daily workouts, exercise logs, and fitness progress using HTML, CSS, and JavaScript[cite: 10].</p>
+                        <p>An interactive web application for tracking daily workouts, exercise logs, and fitness progress using HTML, CSS, and JavaScript.</p>
                         <div class="tags">
                             <span>HTML5</span>
                             <span>CSS3</span>
                             <span>JavaScript</span>
                         </div>
-                    </div>
+                    </article>
 
                     <!-- 3. SE Department Timetable -->
-                    <div class="project-card">
+                    <article class="project-card">
                         <div class="project-img-box">
                             <img src="timetable-preview.jpg" alt="SE Department Timetable">
-                            <a href="https://github.com/minahiliftikhar14/se-department-timetable" target="_blank" class="external-link" title="View Code">
+                            <a href="https://github.com/minahiliftikhar14/se-department-timetable" target="_blank" rel="noopener noreferrer" class="external-link" aria-label="SE Department Timetable Code">
                                 <i class="fa-brands fa-github"></i>
                             </a>
                         </div>
                         <h3>se-department-timetable</h3>
-                        <p>A clean, responsive web-based timetable application for the Software Engineering Department built with HTML5 and CSS3[cite: 10].</p>
+                        <p>A clean, responsive web-based timetable application for the Software Engineering Department built with HTML5 and CSS3.</p>
                         <div class="tags">
                             <span>HTML5</span>
                             <span>CSS3</span>
                             <span>Responsive</span>
                         </div>
-                    </div>
+                    </article>
 
                     <!-- 4. Java Glassmorphism Login -->
-                    <div class="project-card">
+                    <article class="project-card">
                         <div class="project-img-box">
                             <img src="java-login-preview.jpg" alt="Java Glassmorphism Login">
-                            <a href="https://github.com/minahiliftikhar14/java-glassmorphism-login" target="_blank" class="external-link" title="View Code">
+                            <a href="https://github.com/minahiliftikhar14/java-glassmorphism-login" target="_blank" rel="noopener noreferrer" class="external-link" aria-label="Java Glassmorphism Login Code">
                                 <i class="fa-brands fa-github"></i>
                             </a>
                         </div>
                         <h3>java-glassmorphism-login</h3>
-                        <p>A modern, dark-themed Glassmorphism Login UI built in Java Swing & AWT using custom Java 2D graphics without external libraries[cite: 10].</p>
+                        <p>A modern, dark-themed Glassmorphism Login UI built in Java Swing &amp; AWT using custom Java 2D graphics without external libraries.</p>
                         <div class="tags">
                             <span>Java</span>
                             <span>OOP</span>
                             <span>Glassmorphism</span>
                         </div>
-                    </div>
+                    </article>
 
                     <!-- 5. C++ Rock Paper Scissors -->
-                    <div class="project-card">
+                    <article class="project-card">
                         <div class="project-img-box">
                             <img src="cpp-rps-preview.jpg" alt="C++ Rock Paper Scissors">
-                            <a href="https://github.com/minahiliftikhar14/cpp-rock-paper-scissors" target="_blank" class="external-link" title="View Code">
+                            <a href="https://github.com/minahiliftikhar14/cpp-rock-paper-scissors" target="_blank" rel="noopener noreferrer" class="external-link" aria-label="C++ Rock Paper Scissors Code">
                                 <i class="fa-brands fa-github"></i>
                             </a>
                         </div>
                         <h3>cpp-rock-paper-scissors</h3>
-                        <p>A clean, modular C++ implementation of the classic Rock-Paper-Scissors game demonstrating fundamental programming logic[cite: 10].</p>
+                        <p>A clean, modular C++ implementation of the classic Rock-Paper-Scissors game demonstrating fundamental programming logic.</p>
                         <div class="tags">
                             <span>C++</span>
                             <span>OOP</span>
                             <span>Game Logic</span>
                         </div>
-                    </div>
+                    </article>
 
                 </div>
             </section>
@@ -438,33 +543,59 @@
             const themeToggleBtn = document.getElementById('theme-toggle');
             const themeIcon = document.getElementById('theme-icon');
 
-            if (!themeToggleBtn || !themeIcon) return;
+            if (themeToggleBtn && themeIcon) {
+                const savedTheme = localStorage.getItem('theme');
+                if (savedTheme === 'dark') {
+                    document.body.classList.add('dark-theme');
+                    themeIcon.className = 'fa-solid fa-sun';
+                } else {
+                    document.body.classList.remove('dark-theme');
+                    themeIcon.className = 'fa-regular fa-moon';
+                }
 
-            // 1. Initial State Check from LocalStorage
-            const savedTheme = localStorage.getItem('theme');
-            if (savedTheme === 'dark') {
-                document.body.classList.add('dark-theme');
-                themeIcon.className = 'fa-solid fa-sun';
-            } else {
-                document.body.classList.remove('dark-theme');
-                themeIcon.className = 'fa-regular fa-moon';
+                themeToggleBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.body.classList.toggle('dark-theme');
+
+                    const isDark = document.body.classList.contains('dark-theme');
+
+                    if (isDark) {
+                        themeIcon.className = 'fa-solid fa-sun';
+                        localStorage.setItem('theme', 'dark');
+                    } else {
+                        themeIcon.className = 'fa-regular fa-moon';
+                        localStorage.setItem('theme', 'light');
+                    }
+                });
             }
 
-            // 2. Click Event Listener
-            themeToggleBtn.addEventListener('click', (e) => {
-                e.preventDefault();
-                document.body.classList.toggle('dark-theme');
-                
-                const isDark = document.body.classList.contains('dark-theme');
+            const navToggle = document.getElementById('mobile-nav-toggle');
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
 
-                if (isDark) {
-                    themeIcon.className = 'fa-solid fa-sun';
-                    localStorage.setItem('theme', 'dark');
-                } else {
-                    themeIcon.className = 'fa-regular fa-moon';
-                    localStorage.setItem('theme', 'light');
-                }
-            });
+            function closeDrawer() {
+                if (!sidebar || !navToggle) return;
+                sidebar.classList.remove('open');
+                navToggle.setAttribute('aria-expanded', 'false');
+                if (backdrop) backdrop.classList.remove('active');
+            }
+
+            if (navToggle && sidebar) {
+                navToggle.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const isOpen = sidebar.classList.toggle('open');
+                    navToggle.setAttribute('aria-expanded', String(isOpen));
+                    if (backdrop) backdrop.classList.toggle('active', isOpen);
+                });
+
+                sidebar.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', closeDrawer);
+                });
+            }
+
+            if (backdrop) {
+                backdrop.addEventListener('click', closeDrawer);
+            }
         });
     </script>
 
