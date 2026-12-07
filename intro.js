@@ -3,8 +3,11 @@
         logoMain: "M",
         logoSparkle: "✦",
         greeting: "Hi, I'm Minahil Iftikhar",
-        bioHtml: "A Software Engineering student interested in <strong>Machine Learning</strong>, <strong>Computer Vision</strong> &amp; <strong>AI</strong>.",
-        durationMs: 2500
+        roleOne: "Software Engineering Student",
+        roleTwo: "Aspiring ML Researcher",
+        interestsHtml: "Exploring <strong>Machine Learning</strong>, <strong>Computer Vision</strong> &amp; <strong>Robotics</strong>",
+        mission: "I build intelligent, user-centered, impactful, and delightful solutions through code and creativity.",
+        durationMs: 10000
     };
 
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -18,7 +21,7 @@
             position: fixed;
             inset: 0;
             z-index: 99999;
-            background: radial-gradient(circle at top, #2a1942 0%, #171329 58%, #0d0a1a 100%);
+            background: radial-gradient(circle at top, #2c1847 0%, #171329 58%, #0d0a1a 100%);
             color: #ffffff;
             display: flex;
             align-items: center;
@@ -26,7 +29,7 @@
             padding: 24px;
             opacity: 1;
             visibility: visible;
-            transition: opacity 0.5s ease, transform 0.5s ease, visibility 0.5s ease;
+            transition: opacity 0.55s ease, transform 0.55s ease, visibility 0.55s ease;
         }
 
         #intro-preloader.is-leaving {
@@ -41,19 +44,23 @@
         }
 
         .intro-card {
-            max-width: 540px;
+            max-width: 580px;
             width: 100%;
             text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
         }
 
         .intro-logo-wrap {
             font-family: 'Playfair Display', Georgia, serif;
-            font-size: clamp(3.2rem, 13vw, 4.8rem);
+            font-size: clamp(3.3rem, 13vw, 4.9rem);
             font-weight: 700;
             line-height: 1;
-            margin-bottom: 20px;
+            margin-bottom: 8px;
             color: #ffffff;
-            animation: introLogoPop 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+            animation: introPopIn 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both;
         }
 
         .intro-logo-wrap .intro-sparkle {
@@ -61,41 +68,72 @@
             font-size: 0.62em;
             vertical-align: super;
             display: inline-block;
-            animation: introSparklePulse 1.6s ease-in-out infinite;
+            animation: introSparkleSpin 2s ease-in-out infinite;
+        }
+
+        .intro-step {
+            opacity: 0;
+            transform: translateY(14px) scale(0.96);
         }
 
         .intro-greeting {
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            font-size: clamp(1.3rem, 5vw, 1.8rem);
+            font-size: clamp(1.35rem, 5vw, 1.9rem);
             font-weight: 700;
-            margin-bottom: 10px;
             color: #ffffff;
-            opacity: 0;
-            animation: introRiseIn 0.65s ease 0.35s forwards;
+            animation: introPopIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards;
         }
 
-        .intro-bio {
+        .intro-role-one {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: clamp(1rem, 4vw, 1.25rem);
+            font-weight: 600;
+            color: #e2dafc;
+            animation: introPopIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 2.25s forwards;
+        }
+
+        .intro-role-two {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: clamp(1rem, 4vw, 1.25rem);
+            font-weight: 600;
+            color: #c4b5fd;
+            animation: introPopIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 3.55s forwards;
+        }
+
+        .intro-interests {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: clamp(0.95rem, 3.8vw, 1.12rem);
+            line-height: 1.55;
+            color: #dcd5f5;
+            margin-top: 4px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: rgba(149, 108, 230, 0.16);
+            border: 1px solid rgba(196, 181, 253, 0.25);
+            animation: introPopIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 4.95s forwards;
+        }
+
+        .intro-interests strong {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .intro-mission {
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             font-size: clamp(0.95rem, 3.8vw, 1.12rem);
             line-height: 1.65;
-            color: #d8d2ee;
-            margin: 0 auto 26px;
-            max-width: 460px;
-            opacity: 0;
-            animation: introRiseIn 0.65s ease 0.85s forwards;
-        }
-
-        .intro-bio strong {
-            color: #c4b5fd;
-            font-weight: 600;
+            color: #d6d0ec;
+            max-width: 500px;
+            margin-top: 8px;
+            animation: introPopIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 6.55s forwards;
         }
 
         .intro-bar-track {
-            width: min(230px, 72vw);
+            width: min(260px, 75vw);
             height: 4px;
             background: rgba(255, 255, 255, 0.14);
             border-radius: 999px;
-            margin: 0 auto;
+            margin-top: 22px;
             overflow: hidden;
         }
 
@@ -112,10 +150,10 @@
             top: max(16px, env(safe-area-inset-top));
             right: max(16px, env(safe-area-inset-right));
             z-index: 100000;
-            background: rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.14);
             color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            padding: 8px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            padding: 8px 16px;
             border-radius: 999px;
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             font-size: 12.5px;
@@ -126,39 +164,28 @@
         }
 
         #intro-skip-btn:hover {
-            background: rgba(149, 108, 230, 0.45);
+            background: rgba(149, 108, 230, 0.5);
             transform: translateY(-1px);
         }
 
-        @keyframes introLogoPop {
+        @keyframes introPopIn {
             0% {
                 opacity: 0;
-                transform: scale(0.45) translateY(14px);
+                transform: translateY(16px) scale(0.88);
             }
             70% {
                 opacity: 1;
-                transform: scale(1.08) translateY(-2px);
+                transform: translateY(-2px) scale(1.03);
             }
             100% {
                 opacity: 1;
-                transform: scale(1) translateY(0);
+                transform: translateY(0) scale(1);
             }
         }
 
-        @keyframes introSparklePulse {
+        @keyframes introSparkleSpin {
             0%, 100% { transform: scale(1) rotate(0deg); }
-            50% { transform: scale(1.2) rotate(12deg); }
-        }
-
-        @keyframes introRiseIn {
-            from {
-                opacity: 0;
-                transform: translateY(14px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            50% { transform: scale(1.22) rotate(14deg); }
         }
 
         @keyframes introProgress {
@@ -175,8 +202,11 @@
         <button type="button" id="intro-skip-btn">Skip to Home &rarr;</button>
         <div class="intro-card">
             <div class="intro-logo-wrap">${CONFIG.logoMain}<span class="intro-sparkle">${CONFIG.logoSparkle}</span></div>
-            <p class="intro-greeting">${CONFIG.greeting}</p>
-            <p class="intro-bio">${CONFIG.bioHtml}</p>
+            <p class="intro-step intro-greeting">${CONFIG.greeting}</p>
+            <p class="intro-step intro-role-one">${CONFIG.roleOne}</p>
+            <p class="intro-step intro-role-two">${CONFIG.roleTwo}</p>
+            <p class="intro-step intro-interests">${CONFIG.interestsHtml}</p>
+            <p class="intro-step intro-mission">${CONFIG.mission}</p>
             <div class="intro-bar-track">
                 <div class="intro-bar-fill"></div>
             </div>
@@ -195,6 +225,7 @@
             closed = true;
             overlay.classList.add("is-leaving");
             document.body.classList.remove("intro-scroll-lock");
+            window.scrollTo({ top: 0, behavior: "instant" });
             setTimeout(() => {
                 overlay.remove();
                 style.remove();
