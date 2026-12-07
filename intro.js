@@ -7,7 +7,7 @@
         roleTwo: "Aspiring ML Researcher",
         interestsHtml: "Exploring <strong>Machine Learning</strong>, <strong>Computer Vision</strong> &amp; <strong>Robotics</strong>",
         mission: "I build intelligent, user-centered, impactful, and delightful solutions through code and creativity.",
-        durationMs: 10000
+        durationMs: 11500
     };
 
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -29,7 +29,7 @@
             padding: 24px;
             opacity: 1;
             visibility: visible;
-            transition: opacity 0.55s ease, transform 0.55s ease, visibility 0.55s ease;
+            transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s ease;
         }
 
         #intro-preloader.is-leaving {
@@ -44,23 +44,24 @@
         }
 
         .intro-card {
-            max-width: 580px;
+            max-width: 600px;
             width: 100%;
             text-align: center;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
 
         .intro-logo-wrap {
             font-family: 'Playfair Display', Georgia, serif;
-            font-size: clamp(3.3rem, 13vw, 4.9rem);
+            font-size: clamp(3.4rem, 13vw, 5rem);
             font-weight: 700;
             line-height: 1;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             color: #ffffff;
-            animation: introPopIn 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both;
+            opacity: 0;
+            animation: introPopStep 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s forwards;
         }
 
         .intro-logo-wrap .intro-sparkle {
@@ -68,49 +69,49 @@
             font-size: 0.62em;
             vertical-align: super;
             display: inline-block;
-            animation: introSparkleSpin 2s ease-in-out infinite;
+            animation: introSparklePulse 2s ease-in-out infinite;
         }
 
         .intro-step {
             opacity: 0;
-            transform: translateY(14px) scale(0.96);
+            transform: translateY(18px) scale(0.92);
         }
 
         .intro-greeting {
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            font-size: clamp(1.35rem, 5vw, 1.9rem);
+            font-size: clamp(1.35rem, 5vw, 1.95rem);
             font-weight: 700;
             color: #ffffff;
-            animation: introPopIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards;
+            animation: introPopStep 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 1.8s forwards;
         }
 
         .intro-role-one {
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            font-size: clamp(1rem, 4vw, 1.25rem);
+            font-size: clamp(1.02rem, 4vw, 1.28rem);
             font-weight: 600;
-            color: #e2dafc;
-            animation: introPopIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 2.25s forwards;
+            color: #e6defd;
+            animation: introPopStep 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 3.4s forwards;
         }
 
         .intro-role-two {
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            font-size: clamp(1rem, 4vw, 1.25rem);
+            font-size: clamp(1.02rem, 4vw, 1.28rem);
             font-weight: 600;
             color: #c4b5fd;
-            animation: introPopIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 3.55s forwards;
+            animation: introPopStep 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 5.0s forwards;
         }
 
         .intro-interests {
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            font-size: clamp(0.95rem, 3.8vw, 1.12rem);
+            font-size: clamp(0.95rem, 3.8vw, 1.14rem);
             line-height: 1.55;
-            color: #dcd5f5;
+            color: #e2dafc;
             margin-top: 4px;
-            padding: 8px 16px;
+            padding: 8px 18px;
             border-radius: 999px;
-            background: rgba(149, 108, 230, 0.16);
-            border: 1px solid rgba(196, 181, 253, 0.25);
-            animation: introPopIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 4.95s forwards;
+            background: rgba(149, 108, 230, 0.18);
+            border: 1px solid rgba(196, 181, 253, 0.28);
+            animation: introPopStep 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 6.6s forwards;
         }
 
         .intro-interests strong {
@@ -120,12 +121,12 @@
 
         .intro-mission {
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            font-size: clamp(0.95rem, 3.8vw, 1.12rem);
+            font-size: clamp(0.96rem, 3.8vw, 1.14rem);
             line-height: 1.65;
-            color: #d6d0ec;
-            max-width: 500px;
-            margin-top: 8px;
-            animation: introPopIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 6.55s forwards;
+            color: #dcd5f5;
+            max-width: 520px;
+            margin-top: 6px;
+            animation: introPopStep 0.75s cubic-bezier(0.22, 1, 0.36, 1) 8.2s forwards;
         }
 
         .intro-bar-track {
@@ -168,10 +169,10 @@
             transform: translateY(-1px);
         }
 
-        @keyframes introPopIn {
+        @keyframes introPopStep {
             0% {
                 opacity: 0;
-                transform: translateY(16px) scale(0.88);
+                transform: translateY(18px) scale(0.88);
             }
             70% {
                 opacity: 1;
@@ -183,7 +184,7 @@
             }
         }
 
-        @keyframes introSparkleSpin {
+        @keyframes introSparklePulse {
             0%, 100% { transform: scale(1) rotate(0deg); }
             50% { transform: scale(1.22) rotate(14deg); }
         }
